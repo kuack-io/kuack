@@ -114,8 +114,6 @@ This uses a multi-arch image that can run both on regular nodes and in browsers.
 
 ### 1. Agent Connection
 
-### 1. Agent Connection
-
 Browser agents connect to the Kuack Node via WebSocket.
 *   **Demo**: You open the standalone Agent UI page.
 *   **Production**: The Agent library is running in background on your users' existing tabs (e.g., in your web app), connecting automatically.
@@ -151,7 +149,7 @@ For production, you don't ask users to open a separate "Kuack Agent" page. Inste
 
 One of Kuack's most powerful features is the ability to run **standard OCI images** (like Python, Node.js, Ubuntu, Busybox, etc.) in the browser.
 
-We use [container2wasm](https://github.com/ktock/container2wasm) to convert x86_64 containers into WASM/WASI images. These images are multi-arch: they run natively on Linux nodes and as WASM in the browser agent! You can find ready-to-use images in our [c2w-examples](https://github.com/kuack-io/c2w-examples) repository or create your own.
+We use [container2wasm](https://github.com/container2wasm/container2wasm) to convert x86_64 containers into WASM/WASI images. These images are multi-arch: they run natively on Linux nodes and as WASM in the browser agent! You can find ready-to-use images in our [c2w-examples](https://github.com/kuack-io/c2w-examples) repository or create your own.
 
 ### Examples
 
@@ -237,6 +235,7 @@ Kuack consists of multiple components:
 
 - **[node](https://github.com/kuack-io/node)**: Virtual Kubelet provider (Go)
 - **[agent](https://github.com/kuack-io/agent)**: Browser agent library (TypeScript)
+- **[registry](https://github.com/kuack-io/registry)**: Standalone OCI-to-WASM registry gateway (Go, Redis)
 - **[helm](https://github.com/kuack-io/helm)**: Helm chart for deployment
 - **[checker](https://github.com/kuack-io/checker)**: Example WASM application (Rust)
 - **[docs](https://github.com/kuack-io/docs)**: Documentation repository
@@ -281,7 +280,7 @@ Areas where help is needed:
 
 We have ambitious plans to take Kuack from prototype to production-grade:
 
-- **Registry Separation**: Extracting the internal registry into a standalone, scalable service (currently in-memory).
+- **Registry Separation**: Extracting the internal registry into a standalone, scalable service ([registry](https://github.com/kuack-io/registry); currently embedded in `node`).
 - **Distributed Nodes**: Moving from a single-node architecture to a horizontally scalable, distributed system (likely using Redis for coordination).
 - **Persistence**: Implementing caching layer for WASM binaries and logs (currently in-memory).
 - **Log Collection**: Adding sidecar support to run reliable log collectors like Fluentbit or Promtail on the virtual node.
@@ -299,7 +298,7 @@ Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for detai
 
 ## Status
 
-🚧 **Early Development**: Kuack is currently a proof of concept. Not recommended for production workloads yet.
+🚧 **Early Development**: Kuack is experimental and suitable for prototypes and non-critical workloads. Not recommended for production SLAs yet.
 
 ## Why Kuack?
 
