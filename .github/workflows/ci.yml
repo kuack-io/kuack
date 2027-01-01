@@ -19,7 +19,7 @@ jobs:
   pre-commit:
     name: Pre-commit
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main') # runs on main to update the cache used in PRs
+    if: github.event_name == 'pull_request' || github.event_name == 'merge_group' || (github.event_name == 'push' && github.ref == 'refs/heads/main') # runs on main to update the cache used in PRs
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -42,7 +42,7 @@ jobs:
   ci-passed:
     name: CI Passed
     runs-on: ubuntu-latest
-    if: always() && github.event_name == 'pull_request' # only run on PRs
+    if: always() && (github.event_name == 'pull_request' || github.event_name == 'merge_group') # only run on PRs and merge queue
     needs: [pre-commit]
     steps:
       - name: Check status of all required jobs
